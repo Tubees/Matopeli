@@ -49,9 +49,6 @@ def login():
     
 
 
-    session['username'] = username
-    return jsonify({'success': True, 'message': 'Login successful'})
-
 @app.route('/api/register', methods=['POST'])
 def register():
     data = request.get_json()
@@ -71,7 +68,20 @@ def register():
 
     return jsonify({'success': True, 'message': 'Rekisteröinti onnistui'})
 
-    return jsonify({"success": True})
+@app.route("/api/leaderboard", methods=["GET"])
+def get_leaderboard():
+    users = load_users()
+    leaderboard = []
+
+    #käydään läpi kaikki käyttäjät ja lisätään heidän pisteensä leaderboardiin
+    for username, info in users.items():
+        points = info.get("points", 0)
+        leaderboard.append({"name": username, "points": points})
+
+    # Järjestetään leaderboard pisteiden mukaan laskevassa järjestyksessä
+    leaderboard.sort(key=lambda x: x["points"], reverse=True)
+    return jsonify(leaderboard)
+
 
 if __name__ == '__main__':
     app.run(use_reloader=True, host='127.0.0.1', port=3000)
