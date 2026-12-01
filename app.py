@@ -5,18 +5,19 @@ import json
 app = Flask(__name__)
 app.secret_key = 'Supersecretkey'
 
-USERS_FILE = 'users.json'
+users = 'users.json'
 
 
+# Lataa käyttäjätiedot tiedostosta
 def load_users():
-    if os.path.exists(USERS_FILE):
-        with open(USERS_FILE, 'r') as f:
-            return json.load(f)
-    return {}
+    with open(users, 'r') as f:
+        return json.load(f)
 
-def save_users(users):
-    with open(USERS_FILE, 'w') as f:
-        json.dump(users, f)
+# Tallentaa käyttäjätiedot tiedostoon
+def save_users(user):
+    with open(users, 'w') as f:
+        json.dump(user, f)
+
 
 @app.route('/')
 def home():
@@ -31,11 +32,22 @@ def serve_static(filename):
 @app.route('/api/login', methods=['POST'])
 def login():
     data = request.get_json()
-
+    # Hakee käyttäjänimen ja salasanan pyynnöstä
     username = data.get('username', '').strip()
     password = data.get('password', '').strip()
 
+    #Haetaan kaikki käytäjät users.json tiedostosta
     users = load_users()
+
+    # Tarkistetaan, onko käyttäjä olemassa ja onko salasana oikein
+    user = users.get(username)
+    if not user or user.get('password') != password:
+        return jsonify({'success': False, 'message': 'Väärä käyttäjänimi tai salasana'}), 400
+    # Käyttäjä on olemassa ja salasana on oikein
+    session['username'] = username
+    return jsonify({'success': True, 'message': 'Login successful'})
+    
+
 
     session['username'] = username
     return jsonify({'success': True, 'message': 'Login successful'})
@@ -46,15 +58,18 @@ def register():
     username = data.get('username', '').strip()
     password = data.get('password', '').strip()
 
+    # Haetaan kaikki käyttäjät users.json tiedostosta
     users = load_users()
-    if username in users:
-        return jsonify({'success': False, 'message': 'Username already exists'}), 400
 
-    users[username] = password
+    # Tarkistetaan, onko käyttäjänimi jo olemassa
+    if username in users:
+        return jsonify({'success': False, 'message': 'Käyttäjänimi on jo olemassa'}), 400
+
+    # Lisätään uusi käyttäjä ja tallennetaan tiedostoon
+    users[username] = {'password': password, 'points': 0}
     save_users(users)
 
-    return jsonify({'success': True, 'message': users})
-
+    return jsonify({'success': True, 'message': 'Rekisteröinti onnistui'})
 
 
 if __name__ == '__main__':
