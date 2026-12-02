@@ -90,6 +90,12 @@ main {
     color: white;
     font-size: 1rem;
     text-decoration: none;
+    transition: 0.2s ease;
+}
+
+.home-enabled .home-button:hover {
+    background-color: #4d4d4d;
+    border-color: #4d4d4d;
 }
 
 .leaderboard th,
@@ -122,6 +128,7 @@ main {
     border-radius: 8px;
     cursor: pointer;
     margin-bottom: 20px;
+    transition: 0.2s ease;
 }
 .btn-big:hover {
     background-color: #464d46;
@@ -135,6 +142,7 @@ main {
     border: none;
     border-radius: 5px;
     cursor: pointer;
+    transition: 0.2s ease;
 }
 .btn-small:hover {
     background-color: #464d46;

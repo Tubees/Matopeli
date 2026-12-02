@@ -18,6 +18,17 @@ form.page-box {
 form.page-box button {
     border: 2px solid #009999;
     color: white;
+    background-color: transparent;
+    padding: 10px 20px;
+    font-size: 16px;
+    margin: 5px;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+form.page-box button:hover {
+    background-color: #4d4d4d;
+    color: white;
 }
 
 form.page-box input {
