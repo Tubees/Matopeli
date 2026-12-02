@@ -122,7 +122,7 @@ document.addEventListener("keydown", (event) => {
 
 resumeButton.addEventListener("click", () => setPaused(false));
 pauseButton.addEventListener("click", () => setPaused(!paused));
-menuButton.addEventListener("click", () => setPaused(true));
+pauseButton.addEventListener("click", () => setPaused(true));
 
 async function endGame() {
     gameOver = true;
