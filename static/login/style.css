@@ -10,3 +10,20 @@ form {
     flex-direction: column;
     gap: 10px;
 }
+
+form.page-box {
+    max-width: 500px;
+}
+
+form.page-box button {
+    border: 2px solid #009999;
+    color: white;
+}
+
+form.page-box input {
+    color: white;
+}
+
+.home-button {
+    font-family: Aldrich, sans-serif;
+}
