@@ -35,7 +35,7 @@
                                 LEADERBOARD
                             </button>
                         </a>
-                        <a href="/login">
+                        <a id="login-link" href="/login">
                             <button id="btnlogin" class="btn-small">
                                 LOGIN
                             </button>
@@ -48,9 +48,21 @@
         <footer></footer>
         <script>
             const loggedInDiv = document.getElementById("logged-in");
+            const loginBtn = document.getElementById("btnlogin");
+            const loginLink = document.getElementById("login-link");
             const username = localStorage.getItem("username");
+
             if (username && loggedInDiv) {
                 loggedInDiv.textContent = "Logged in as " + username;
+
+                if (loginBtn && loginLink) {
+                    loginBtn.textContent = "LOGOUT";
+                    loginLink.addEventListener("click", (e) => {
+                        e.preventDefault(); // tää estää login sivulle takasin meno
+                        localStorage.removeItem("username");
+                        window.location.reload();
+                    });
+                }
             }
         </script>
     </body>
