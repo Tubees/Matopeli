@@ -30,6 +30,7 @@ async function login() {
 
         //Jos ok, piirtää viestin ja ohjaa etusivulle
         if (data.success) {
+            localStorage.setItem("username", username);
             errorMessage.style.color = "green";
             errorMessage.textContent = JSON.stringify(data);
             setTimeout(() => {
