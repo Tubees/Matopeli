@@ -1,6 +1,12 @@
 const canvas = document.getElementById("gameCanvas");
 const ctx = canvas.getContext("2d");
 
+const loggedInDiv = document.getElementById("logged-in");
+const username = localStorage.getItem("username");
+if (username && loggedInDiv) {
+    loggedInDiv.textContent = "Logged in as " + username;
+}
+
 const tileSize = 20;
 const width = tileSize * 40; // Example: 40 tiles wide
 const height = tileSize * 30; // Example: 30 tiles high

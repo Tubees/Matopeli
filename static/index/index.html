@@ -41,9 +41,17 @@
                             </button>
                         </a>
                     </div>
+                    <div id="logged-in"></div>
                 </div>
             </section>
         </main>
         <footer></footer>
+        <script>
+            const loggedInDiv = document.getElementById("logged-in");
+            const username = localStorage.getItem("username");
+            if (username && loggedInDiv) {
+                loggedInDiv.textContent = "Logged in as " + username;
+            }
+        </script>
     </body>
 </html>
