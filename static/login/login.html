@@ -5,12 +5,21 @@
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <title>Login</title>
         <link rel="stylesheet" href="/static/login/style.css" />
+        <link rel="stylesheet" href="/static/style.css" />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Aldrich&display=swap"
+            rel="stylesheet"
+        />
         <script src="/static/login/script.js" defer></script>
     </head>
-    <body>
-        <header></header>
+    <body class="how-to-play home-enabled">
+        <a class="home-button" href="/"> Back</a>
         <main>
-            <form>
+            <form class="page-box">
+                <h1>Login</h1>
+                <p>Log in or make an account to save your score to the leaderboard</p>
                 <div id="form-username">
                     <label for="username">Username:</label>
                     <input type="text" id="username" name="username" required />

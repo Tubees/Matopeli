@@ -103,5 +103,5 @@ def update_score():
     return jsonify({'success': False, 'message': 'User not found'}), 404
 
 
-if __name__ == '__main__':
-    app.run(use_reloader=True, host='127.0.0.1', port=3000)
+if __name__ == "__main__":
+    app.run(use_reloader=True, host="127.0.0.1", port=3000)
