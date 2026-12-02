@@ -4,26 +4,27 @@
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <title>Leaderboard</title>
-        <link rel="stylesheet" href="../style.css" />
+        <link rel="stylesheet" href="/static/style.css" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
         <link
             href="https://fonts.googleapis.com/css2?family=Aldrich&display=swap"
             rel="stylesheet"
         />
+        <script src="static/leaderboard/script.js" defer></script>
     </head>
     <body class="how-to-play leaderboard home-enabled">
-        <a class="home-button" href="../index/index.html">< Back</a>
-            <table>
-                <thead>
-                    <tr>
-                        <th>Rank</th>
-                        <th>Name</th>
-                        <th>Score</th>
-                    </tr>
-                </thead>
-                <tbody id="leaderboard-body"></tbody>
-            </table>
+        <a class="home-button" href="/">Back</a>
+        <table>
+            <thead>
+                <tr>
+                    <th>Rank</th>
+                    <th>Name</th>
+                    <th>Score</th>
+                </tr>
+            </thead>
+            <tbody id="leaderboard-body"></tbody>
+        </table>
         <script src="leaderboard.js" defer></script>
     </body>
 </html>

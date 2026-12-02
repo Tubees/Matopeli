@@ -4,8 +4,7 @@ const registerButton = document.getElementById("register-button");
 const errorMessage = document.getElementById("error-message");
 const submitButton = document.getElementById("submit-button");
 
-
-submitButton.addEventListener("click",  login);
+submitButton.addEventListener("click", login);
 
 async function login() {
     const username = usernameInput.value.trim();
@@ -17,7 +16,7 @@ async function login() {
         return;
     }
 
-    //lähettä pyynnö 
+    //lähettä pyynnö
     try {
         const url = "/api/login";
         const response = await fetch(url, {
@@ -37,21 +36,18 @@ async function login() {
                 window.location.href = "/";
             }, 1000);
 
-
-        //Jos ei ok, näyttää virheilmoituksen
+            //Jos ei ok, näyttää virheilmoituksen
         } else {
             errorMessage.style.color = "red";
             errorMessage.textContent = data.message;
         }
-    //jos pyyntöö kusee
+        //jos pyyntöö kusee
     } catch (error) {
         errorMessage.style.color = "red";
         errorMessage.textContent = "An error occurred. Please try again.";
         console.error("Error:", error);
     }
 }
-
-
 
 registerButton.addEventListener("click", register);
 
@@ -67,7 +63,7 @@ async function register() {
         return;
     }
 
-    // Lähettää rekisteröintipyynnön
+    // Lähetää pyyntö
     try {
         const url = "/api/register";
         const response = await fetch(url, {
@@ -79,16 +75,16 @@ async function register() {
         });
         const data = await response.json();
 
-        // Jos onnistui, näyttää viestin
+        // Jos ok, näyttää viestin
         if (data.success) {
             errorMessage.style.color = "green";
             errorMessage.textContent = JSON.stringify(data);
-        // Jos ei onnistunut, näyttää virheilmoituksen
+            // Jos ei ok, näyttää virheilmoituksen
         } else {
             errorMessage.style.color = "red";
             errorMessage.textContent = data.message;
         }
-    // Jos pyyntö epäonnistuu, näyttää virheilmoituksen
+        // Jos error
     } catch (error) {
         errorMessage.style.color = "red";
         errorMessage.textContent = "An error occurred. Please try again.";
