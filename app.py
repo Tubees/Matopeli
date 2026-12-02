@@ -83,5 +83,25 @@ def get_leaderboard():
     return jsonify(leaderboard)
 
 
+
+#update score
+@app.route('/api/score', methods=['POST'])
+def update_score():
+    data = request.get_json()
+    score = data.get('score')
+    username = session.get('username')
+    if not username:
+        return jsonify({'success': False, 'message': 'User not logged in'}), 401
+    users = load_users()
+    if username in users:
+        old_score = users[username].get("points", 0)
+        if score > old_score:
+            users[username]["points"] = score
+            save_users(users)
+            return jsonify({'success': True, 'message': 'Score updated'})
+        return jsonify({'success': False, 'message': 'Score is not higher than the previous one'})
+    return jsonify({'success': False, 'message': 'User not found'}), 404
+
+
 if __name__ == "__main__":
     app.run(use_reloader=True, host="127.0.0.1", port=3000)
