@@ -14,6 +14,25 @@ let nextDirection = "right";
 let score = 0;
 let food = null;
 let gameOver = false;
+let paused = false;
+
+const pauseOverlay = document.getElementById("pause-overlay");
+const resumeButton = document.getElementById("resume-button");
+const pauseButton = document.getElementById("pause-button");
+const menuButton = document.getElementById("menu");
+
+function setPaused(isPaused) {
+    if (gameOver) return;
+
+    paused = isPaused;
+    pauseOverlay.classList.toggle("visible", paused);
+    pauseOverlay.setAttribute("aria-hidden", String(!paused));
+    pauseButton.setAttribute("aria-pressed", String(paused));
+    pauseButton.setAttribute(
+        "aria-label",
+        paused ? "Resume game" : "Pause game",
+    );
+}
 
 //Get random position for food and check if it collides with the snake
 function Food() {
@@ -76,13 +95,28 @@ function update() {
     }
 }
 document.addEventListener("keydown", (event) => {
-    if (event.key === "ArrowUp" && direction !== "down") nextDirection = "up";
-    if (event.key === "ArrowDown" && direction !== "up") nextDirection = "down";
-    if (event.key === "ArrowLeft" && direction !== "right")
+    const key = event.key.toLowerCase();
+    if (event.key === "Escape" || key === "p") {
+        event.preventDefault();
+        setPaused(!paused);
+        return;
+    }
+
+    if (paused) return;
+
+    if ((event.key === "ArrowUp" || key === "w") && direction !== "down")
+        nextDirection = "up";
+    if ((event.key === "ArrowDown" || key === "s") && direction !== "up")
+        nextDirection = "down";
+    if ((event.key === "ArrowLeft" || key === "a") && direction !== "right")
         nextDirection = "left";
-    if (event.key === "ArrowRight" && direction !== "left")
+    if ((event.key === "ArrowRight" || key === "d") && direction !== "left")
         nextDirection = "right";
 });
+
+resumeButton.addEventListener("click", () => setPaused(false));
+pauseButton.addEventListener("click", () => setPaused(!paused));
+menuButton.addEventListener("click", () => setPaused(true));
 
 async function endGame() {
     gameOver = true;
@@ -108,6 +142,6 @@ async function endGame() {
 
 food = new Food();
 setInterval(() => {
-    update();
+    if (!paused) update();
     draw();
 }, 100);

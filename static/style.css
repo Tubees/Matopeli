@@ -44,6 +44,16 @@ main {
     margin-bottom: 1em;
 }
 
+.how-to-play kbd {
+    display: inline-block;
+    padding: 0.15em 0.45em;
+    border: 1px solid #009999;
+    border-radius: 4px;
+    background-color: black;
+    color: white;
+    font-size: 0.9em;
+}
+
 .how-to-play img {
     display: block;
     width: 100%;
@@ -146,4 +156,109 @@ main {
 }
 .btn-small:hover {
     background-color: #464d46;
+}
+
+.game-container {
+    position: relative;
+    display: inline-block;
+}
+
+.game-status {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    margin-bottom: 1rem;
+    color: white;
+    font-size: 1.5rem;
+}
+
+.game-container canvas {
+    display: block;
+    outline: 3px solid #009999;
+}
+
+.game-pause-button {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    z-index: 1;
+    display: flex;
+    width: 42px;
+    height: 42px;
+    align-items: center;
+    justify-content: center;
+    border: 3px solid #009999;
+    border-radius: 6px;
+    background-color: black;
+    cursor: pointer;
+}
+
+.game-pause-button:hover {
+    background-color: #333;
+}
+
+.how-to-play .pause-button-example {
+    position: static;
+    display: inline-flex;
+    width: 1.5em;
+    height: 1.5em;
+    margin: 0 0.2em;
+    vertical-align: middle;
+    cursor: default;
+}
+
+.how-to-play .pause-button-example:hover {
+    background-color: black;
+}
+
+.pause-button-example .pause-icon::before,
+.pause-button-example .pause-icon::after {
+    width: 3px;
+    height: 13px;
+}
+
+.pause-icon {
+    display: flex;
+    gap: 4px;
+    background-color: transparent;
+}
+
+.pause-icon::before,
+.pause-icon::after {
+    width: 4px;
+    height: 18px;
+    background-color: white;
+    content: "";
+}
+
+.pause-overlay {
+    position: absolute;
+    inset: 0;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(0, 0, 0, 0.75);
+}
+
+.pause-overlay.visible {
+    display: flex;
+}
+
+.pause-box {
+    min-width: 220px;
+    padding: 24px;
+    border: 2px solid black;
+    border-radius: 8px;
+    background-color: #009999;
+    text-align: center;
+}
+
+.pause-box h1 {
+    margin-bottom: 16px;
+    background-color: transparent;
+}
+
+.pause-box a {
+    background-color: transparent;
+    text-decoration: none;
 }
