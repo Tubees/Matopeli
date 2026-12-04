@@ -32,7 +32,7 @@ async function login() {
         if (data.success) {
             localStorage.setItem("username", username);
             errorMessage.style.color = "green";
-            errorMessage.textContent = JSON.stringify(data);
+            errorMessage.textContent = data.message;
             setTimeout(() => {
                 window.location.href = "/";
             }, 1000);
@@ -79,7 +79,7 @@ async function register() {
         // Jos ok, näyttää viestin
         if (data.success) {
             errorMessage.style.color = "green";
-            errorMessage.textContent = JSON.stringify(data);
+            errorMessage.textContent = data.message;
             // Jos ei ok, näyttää virheilmoituksen
         } else {
             errorMessage.style.color = "red";
