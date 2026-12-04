@@ -26,6 +26,9 @@ const pauseOverlay = document.getElementById("pause-overlay");
 const resumeButton = document.getElementById("resume-button");
 const pauseButton = document.getElementById("pause-button");
 const menuButton = document.getElementById("menu");
+const scoreElement = document.getElementById("score");
+const timeElement = document.getElementById("Time");
+let time = 0;
 
 function setPaused(isPaused) {
     if (gameOver) return;
@@ -83,6 +86,7 @@ function update() {
 
     if (food && head.x === food.x && head.y === food.y) {
         score++;
+        scoreElement.textContent = "Score: " + score;
         food = new Food();
     } else {
         snake.pop();
@@ -124,6 +128,14 @@ resumeButton.addEventListener("click", () => setPaused(false));
 pauseButton.addEventListener("click", () => setPaused(!paused));
 pauseButton.addEventListener("click", () => setPaused(true));
 
+function formatTime(seconds) {
+    const mins = Math.floor(seconds / 60)
+        .toString()
+        .padStart(2, "0");
+    const secs = (seconds % 60).toString().padStart(2, "0");
+    return `${mins}:${secs}`;
+}
+
 async function endGame() {
     gameOver = true;
     try {
@@ -137,13 +149,16 @@ async function endGame() {
     } catch (error) {
         console.error("Error sending score:", error);
     }
+    alert("Game Over! Your score: " + score);
     snake = [{ x: width / 2, y: height / 2 }];
     direction = "right";
     nextDirection = "right";
     score = 0;
+    scoreElement.textContent = "Score: 0";
+    time = 0;
+    timeElement.textContent = "Time: 00:00";
     food = new Food();
     gameOver = false;
-    alert("Game Over! Your score: " + score);
 }
 
 food = new Food();
@@ -151,3 +166,9 @@ setInterval(() => {
     if (!paused) update();
     draw();
 }, 100);
+setInterval(() => {
+    if (!paused && !gameOver) {
+        time++;
+        timeElement.textContent = "Time: " + formatTime(time);
+    }
+}, 1000);
