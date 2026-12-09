@@ -28,6 +28,9 @@ const pauseButton = document.getElementById("pause-button");
 const menuButton = document.getElementById("menu");
 const scoreElement = document.getElementById("score");
 const timeElement = document.getElementById("Time");
+const gameOverOverlay = document.getElementById("gameover-overlay");
+const finalScoreElement = document.getElementById("final-score");
+const restartButton = document.getElementById("restart-button");
 let time = 0;
 
 function setPaused(isPaused) {
@@ -127,6 +130,7 @@ document.addEventListener("keydown", (event) => {
 resumeButton.addEventListener("click", () => setPaused(false));
 pauseButton.addEventListener("click", () => setPaused(!paused));
 pauseButton.addEventListener("click", () => setPaused(true));
+restartButton.addEventListener("click", resetGame);
 
 function formatTime(seconds) {
     const mins = Math.floor(seconds / 60)
@@ -136,8 +140,25 @@ function formatTime(seconds) {
     return `${mins}:${secs}`;
 }
 
+function resetGame() {
+    gameOverOverlay.classList.remove("visible");
+    gameOverOverlay.setAttribute("aria-hidden", "true");
+    snake = [{ x: width / 2, y: height / 2 }];
+    direction = "right";
+    nextDirection = "right";
+    score = 0;
+    scoreElement.textContent = "Score: 0";
+    time = 0;
+    timeElement.textContent = "Time: 00:00";
+    food = new Food();
+    gameOver = false;
+}
+
 async function endGame() {
     gameOver = true;
+    finalScoreElement.textContent = score;
+    gameOverOverlay.classList.add("visible");
+    gameOverOverlay.setAttribute("aria-hidden", "false");
     try {
         await fetch("/api/score", {
             method: "POST",
@@ -149,16 +170,6 @@ async function endGame() {
     } catch (error) {
         console.error("Error sending score:", error);
     }
-    alert("Game Over! Your score: " + score);
-    snake = [{ x: width / 2, y: height / 2 }];
-    direction = "right";
-    nextDirection = "right";
-    score = 0;
-    scoreElement.textContent = "Score: 0";
-    time = 0;
-    timeElement.textContent = "Time: 00:00";
-    food = new Food();
-    gameOver = false;
 }
 
 food = new Food();
