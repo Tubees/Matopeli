@@ -7,9 +7,9 @@ if (username && loggedInDiv) {
     loggedInDiv.textContent = "Logged in as " + username;
 }
 
-const tileSize = 20;
-const width = tileSize * 40; // Example: 40 tiles wide
-const height = tileSize * 30; // Example: 30 tiles high
+const tileSize = 40;
+const width = tileSize * 20; // Example: 40 tiles wide
+const height = tileSize * 20; // Example: 30 tiles high
 
 canvas.width = width;
 canvas.height = height;
@@ -32,6 +32,10 @@ const gameOverOverlay = document.getElementById("gameover-overlay");
 const finalScoreElement = document.getElementById("final-score");
 const restartButton = document.getElementById("restart-button");
 let time = 0;
+
+const trashImage = new Image();
+trashImage.src = "../static/images/trash.jpg";
+
 
 function setPaused(isPaused) {
     if (gameOver) return;
@@ -70,8 +74,7 @@ function draw() {
 
     // Draw food
     if (food) {
-        ctx.fillStyle = "red";
-        ctx.fillRect(food.x, food.y, tileSize, tileSize);
+        ctx.drawImage(trashImage, food.x, food.y, tileSize, tileSize);
     }
 }
 

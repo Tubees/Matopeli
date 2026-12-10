@@ -80,6 +80,11 @@ async function register() {
         if (data.success) {
             errorMessage.style.color = "green";
             errorMessage.textContent = data.message;
+            localStorage.setItem("username", username);
+            setTimeout(() => {
+                window.location.href = "/";
+            }, 1000);
+
             // Jos ei ok, näyttää virheilmoituksen
         } else {
             errorMessage.style.color = "red";
