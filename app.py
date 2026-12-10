@@ -102,7 +102,10 @@ def update_score():
             return jsonify({'success': True, 'message': 'Score updated'})
         return jsonify({'success': False, 'message': 'Score is not higher than the previous one'})
     return jsonify({'success': False, 'message': 'User not found'}), 404
-
+@app.after_request
+def set_referrer_policy(response):
+    response.headers["Referrer-Policy"] = "strict-origin-when-cross-origin"
+    return response
 
 if __name__ == "__main__":
     app.run(use_reloader=True, host="127.0.0.1", port=3000)
