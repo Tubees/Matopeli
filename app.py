@@ -65,6 +65,7 @@ def register():
     # Lisätään uusi käyttäjä ja tallennetaan tiedostoon
     users[username] = {"password": password, "points": 0}
     save_users(users)
+    session["username"] = username
 
     return jsonify({"success": True, "message": "Rekisteröinti onnistui"})
 
