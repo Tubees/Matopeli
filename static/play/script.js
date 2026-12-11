@@ -162,16 +162,14 @@ async function endGame() {
     finalScoreElement.textContent = score;
     gameOverOverlay.classList.add("visible");
     gameOverOverlay.setAttribute("aria-hidden", "false");
-    try {
-        await fetch("/api/score", {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json",
-            },
-            body: JSON.stringify({ score }),
-        });
-    } catch (error) {
-        console.error("Error sending score:", error);
+    const response = await fetch("/api/score", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ score }),
+    });
+
+    if (!response.ok) {
+        console.error("Score request failed", response.url, response.status, await response.text());
     }
 }
 
